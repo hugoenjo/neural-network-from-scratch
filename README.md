@@ -5,6 +5,8 @@
 
 A small neural-network library written **from scratch in NumPy** — no PyTorch, no TensorFlow — and trained to recognize handwritten digits. Forward pass, backpropagation, weight initialization, regularization and three optimizers are all implemented by hand, and the gradients are **verified numerically** against finite differences.
 
+> **En resumen:** red neuronal en NumPy, sin PyTorch ni TensorFlow. Backpropagation, optimizadores SGD, Momentum y Adam implementados a mano, y gradientes verificados contra diferencias finitas. **96,9 %** de precisión en dígitos manuscritos, frente al 95,6 % de una regresión logística. **28 tests** en GitHub Actions.
+
 ## Results
 
 Dataset: scikit-learn's handwritten *digits* (1,797 images, 8×8 pixels, 10 classes), split into 1,077 train / 360 validation / 360 test images. Every configuration is chosen **on validation only**; the test set is used once, at the end.
@@ -138,6 +140,10 @@ neural-network-from-scratch/
 │   └── figures/
 └── requirements.txt
 ```
+
+## Qué aprendí
+
+Lo más difícil fue hacer que el backpropagation coincidiera con los gradientes numéricos: un signo mal puesto o un `batch` mal dividido solo se nota en el resultado final, así que construí la comprobación de gradientes antes de entrenar nada. También aprendí que, con 360 imágenes de validación, muchas diferencias entre configuraciones son ruido, y que es más honesto decirlo que buscar el número más alto.
 
 ## Limitations and next steps
 
